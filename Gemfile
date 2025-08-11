@@ -47,9 +47,6 @@ group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
 
-  # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
-  gem "rubocop-rails-omakase", require: false
-
   gem "rspec-rails"
 
   gem "factory_bot_rails"
@@ -83,3 +80,9 @@ gem "foreman"
 gem "kaminari"
 
 gem "warden", "~> 1.2"
+
+gem "ruby-lsp", require: false
+
+gem "rubocop"
+# Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
+gem "rubocop-rails-omakase", require: false

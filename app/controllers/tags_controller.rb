@@ -12,9 +12,15 @@ class TagsController < ApplicationController
     if @tag.save
       flash[:notice] = "Tag created successfully"
       redirect_to tags_path
+    elsif @tag.name.blank?
+      flash[:alert] = "Tag name can't be blank"
+      redirect_to tags_path
+    elsif current_user.tags.exists?(name: @tag.name)
+      flash[:alert] = "Tag already exists"
+      redirect_to tags_path
     else
       flash[:alert] = "Error creating tag"
-      render :index
+      redirect_to tags_path
     end
   end
 
