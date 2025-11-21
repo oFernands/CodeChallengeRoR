@@ -33,7 +33,7 @@ jobs:
       DATABASE_URL: postgres://user:password@localhost:5432/news_aggregator_test
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - uses: ruby/setup-ruby@v1
         with:
@@ -72,7 +72,7 @@ jobs:
     needs: test 
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
@@ -96,7 +96,7 @@ jobs:
     needs: docker_build 
     
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       # Set up Ruby and Bundler for the deployment job
       - name: Set up Ruby for deploy
